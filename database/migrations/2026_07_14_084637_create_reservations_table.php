@@ -14,7 +14,11 @@ return new class extends Migration
         Schema::create('reservations', function (Blueprint $table) {
             $table->id();
 
+            // Clés étrangères (Liaisons)
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('pack_id')->constrained()->onDelete('cascade');
+
+            // Informations de la réservation
             $table->date('date_reservation');
             $table->time('heure_reservation');
             $table->integer('nombre_personnes');

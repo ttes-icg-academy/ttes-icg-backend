@@ -12,24 +12,17 @@ class Reservation extends Model
     use HasFactory;
 
     protected $fillable = [
-        'client_id', 'salle_id', 'pack_id', 'utilisateur_id',
-        'theme_evenement', 'nb_places_demandees', 'statut',
-        'montant_total', 'montant_verse', 'date_paiement', 'mode_paiement',
+        'user_id',
+        'pack_id',
+        'date_reservation',
+        'heure_reservation',
+        'nombre_personnes',
+        'statut',
     ];
 
-    protected $casts = [
-        'date_paiement' => 'date',
-    ];
-
-    // Le client qui a fait la demande (users.role = 'client')
-    public function client(): BelongsTo
+    public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'client_id');
-    }
-
-    public function salle(): BelongsTo
-    {
-        return $this->belongsTo(Salle::class);
+        return $this->belongsTo(User::class);
     }
 
     public function pack(): BelongsTo
@@ -37,25 +30,8 @@ class Reservation extends Model
         return $this->belongsTo(Pack::class);
     }
 
-    // L'admin qui a validé la réservation (users.role = 'admin')
-    public function utilisateur(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'utilisateur_id');
-    }
-
     public function creneaux(): HasMany
     {
         return $this->hasMany(Creneau::class);
-    }
-
-    // Calculé, jamais stocké : évite toute désynchronisation
-    public function getMontantRestantAttribute(): float
-    {
-        return (float) ($this->montant_total ?? 0) - (float) $this->montant_verse;
-    }
-
-    public function getNbJoursAttribute(): int
-    {
-        return $this->creneaux()->count();
     }
 }

@@ -6,11 +6,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Database\Factories\UserFactory;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
 
     /**
      * Les attributs qui sont mass assignable.
@@ -49,18 +50,10 @@ class User extends Authenticatable
     }
 
     /**
-     * Réservations effectuées par le client
+     * Réservations effectuées par cet utilisateur
      */
-    public function reservationsEffectuees()
+    public function reservations()
     {
-        return $this->hasMany(Reservation::class, 'client_id');
-    }
-
-    /**
-     * Réservations validées par l'utilisateur (employé/admin)
-     */
-    public function reservationsValidees()
-    {
-        return $this->hasMany(Reservation::class, 'utilisateur_id');
+        return $this->hasMany(Reservation::class, 'user_id');
     }
 }
