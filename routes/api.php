@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CreneauController;
 use App\Http\Controllers\PackController;
+use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\SalleController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -22,4 +23,5 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('salles', SalleController::class);
     Route::apiResource('creneaux', CreneauController::class);
     Route::apiResource('packs', PackController::class);
+    Route::apiResource('reservations', ReservationController::class);
 });

@@ -13,7 +13,6 @@ class Reservation extends Model
 
     protected $fillable = [
         'user_id',
-        'pack_id',
         'date_reservation',
         'heure_reservation',
         'nombre_personnes',
@@ -23,11 +22,6 @@ class Reservation extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
-    }
-
-    public function pack(): BelongsTo
-    {
-        return $this->belongsTo(Pack::class);
     }
 
     public function creneaux(): HasMany
